@@ -729,7 +729,11 @@ extract_funds ──┘                    │
       print(`<span class="ok">❯</span> <span class="cmd">${esc(raw)}</span>`);
       const [cmd, ...args] = raw.split(/\s+/);
       const fn = C[cmd.toLowerCase()];
-      fn ? fn(args) : print(`command not found: ${esc(cmd)} · try help`, 'err');
+      if (fn) return fn(args);
+      // plain-English questions the egg hints invite, e.g. "what to eat in banglore?"
+      const q = raw.toLowerCase().replace(/[^a-z\s]/g, ' ');
+      if (/\b(eat|food|hungry|breakfast|lunch|dinner|snack|dosa|idli)\b/.test(q) || /\b(banglore|bangalore|bengaluru)\b/.test(q)) return C.dosa();
+      print(`command not found: ${esc(cmd)} · try help`, 'err');
     };
     form.addEventListener('submit', e => { e.preventDefault(); const v = input.value; input.value = ''; run(v); });
     input.addEventListener('keydown', e => {
