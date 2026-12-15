@@ -644,7 +644,7 @@ extract_funds ──┘                    │
 <span class="ok">fun</span>          snake · arcade · theme · matrix · eggs · coffee · sudo …
 <span class="ok">me, irl</span>      music · interstellar · football · setup · banglore
 <span class="ok">shell</span>        clear · history · date · echo · exit`),
-      whoami: () => print('santhosh adavala · software, AI & data engineer · from Banglore · runs on Coffee'),
+      whoami: () => print('Santhosh Adavala · Software, AI & Data Engineer · from Banglore · runs on Coffee'),
       ls: a => {
         if (a[0] === 'secrets' || a[0] === 'secrets/') return print('ls: cannot open directory \'secrets\': permission denied', 'err');
         if (['work', 'work/', 'experience', 'experience/'].includes(a[0])) return print(DATA.experience.map(w => w.id).join('  '));
