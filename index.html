@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<!--
+   ┌─────────────────────────────────────────────────────────┐
+   │  oh hey, you're reading the source. respect.            │
+   │                                                         │
+   │  egg #source:  open the console and run                 │
+   │                unlock("grounded")                       │
+   │                                                         │
+   │  more:  press ` on the page · try the konami code · play the arcade       │
+   └─────────────────────────────────────────────────────────┘
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santhosh Adavala · Software, AI & Data Engineer</title>
+<meta name="claude:search" content="A black, minimal developer portfolio split into full-screen pages (home, experience, projects, about, contact) with glitch transitions, a particle portrait that scatters under the cursor, a detail page for every job and project, an arcade of portfolio-themed mini games that unlock site colour themes, and hidden easter eggs: an in-page terminal with a Snake game, a console bug-hunt game, and a Konami-code dev mode. Personal site, engineer portfolio, interactive resume.">
+<meta name="description" content="Santhosh Adavala is a software engineer working across AI, backend and data science: pipelines, models, retrieval and the APIs that serve them.">
+<meta property="og:title" content="Santhosh Adavala · Software, AI & Data Engineer">
+<meta property="og:description" content="I turn raw data into AI that ships.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050505'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23c8ff3e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- BOOT -->
+<div class="boot" id="boot" role="dialog" aria-label="Intro">
+  <div class="boot__corner boot__tl"><span>Your local time</span><span class="dim" data-date></span></div>
+  <div class="boot__corner boot__tr"><span data-clock>--:--:--</span><span class="dim" data-tz>UTC</span></div>
+  <div class="boot__center">
+    <p class="boot__word">SANTHOSH ADAVALA</p>
+    <button class="boot__enter" type="button" disabled>Enter <span aria-hidden="true">→</span></button>
+  </div>
+  <pre class="boot__log" aria-hidden="true"></pre>
+</div>
+
+<!-- ambient background: drifting glow, a live data-science scene (clusters, centroids, a nearest-neighbour graph, distributions), cursor light, film grain -->
+<div class="ambient" aria-hidden="true"><div class="ambient__glow"></div><canvas class="ambient__data"></canvas><div class="ambient__light"></div><div class="ambient__grain"></div><div class="ambient__vignette"></div></div>
+
+<!-- page-switch wipe -->
+<div class="wipe" aria-hidden="true"><pre></pre></div>
+
+<!-- HUD -->
+<header class="hud hud--top">
+  <nav aria-label="Pages"><ul>
+    <li><a href="#home" data-scramble data-nav="home">Main</a></li>
+    <li><a href="#experience" data-scramble data-nav="experience">Experience</a></li>
+    <li><a href="#projects" data-scramble data-nav="projects">Projects</a></li>
+    <li><a href="#about" data-scramble data-nav="about">About</a></li>
+    <li><a href="#arcade" data-scramble data-nav="arcade">Arcade</a></li>
+    <li><a href="#contact" data-scramble data-nav="contact">Get in touch</a></li>
+  </ul></nav>
+</header>
+<footer class="hud hud--bottom">
+  <button class="hud__btn" type="button" data-open-term data-scramble>[ ` ] terminal</button>
+  <span class="hud__eggs" title="Easter eggs found">eggs <b data-eggs>0</b>/<span data-eggs-total>9</span></span>
+  <span class="hud__page"><b data-page-num>01</b> / 06</span>
+</footer>
+
+<main id="main">
+
+  <!-- 01 HOME -->
+  <section class="view hero" id="home" data-view="home" data-main aria-labelledby="h1">
+    <canvas class="field" aria-hidden="true"></canvas>
+    <div class="hero__id">
+      <p class="name spot rev">SANTHOSH ADAVALA</p>
+      <p class="name__role spot rev">software · ai · data</p>
+      <p class="hero__line spot rev">Software engineer and data scientist. I build the pipelines, models, retrieval and APIs that take AI from a notebook to production.</p>
+    </div>
+    <aside class="now rev" aria-label="Right now">
+      <p><span class="now__k">now playing</span><span class="now__v"><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i>UTOPIA · Travis Scott</span></p>
+      <p><span class="now__k">building</span><span class="now__v">a frontend template kit</span></p>
+      <p class="now__tip">hold anywhere to scatter my face</p>
+    </aside>
+    <div class="hero__main">
+      <div class="hero__tags">
+        <p class="tag tag--b spot rev"><i class="dot"></i>Open to work<br>software · AI · backend · data science</p>
+        <p class="tag tag--c spot rev">MS Data Science<br>University of Arizona</p>
+      </div>
+      <h1 id="h1" class="glow spot rev">
+        <span class="l1">I turn raw data</span>
+        <span class="l2">into AI that</span>
+        <span class="l3">actually ships.</span>
+      </h1>
+    </div>
+    <div class="ticker" aria-hidden="true"><div class="ticker__track"><span>Python ✦ TypeScript ✦ FastAPI ✦ PyTorch ✦ RAG ✦ Vector search ✦ Airflow ✦ Kafka ✦ AWS ✦ GCP ✦ Stable Diffusion + LoRA ✦ ETL ✦ Redis ✦ MongoDB ✦ Dosa enthusiast ✦ UTOPIA on repeat ✦ </span><span>Python ✦ TypeScript ✦ FastAPI ✦ PyTorch ✦ RAG ✦ Vector search ✦ Airflow ✦ Kafka ✦ AWS ✦ GCP ✦ Stable Diffusion + LoRA ✦ ETL ✦ Redis ✦ MongoDB ✦ Dosa enthusiast ✦ UTOPIA on repeat ✦ </span></div></div>
+  </section>
+
+  <!-- 02 EXPERIENCE -->
+  <section class="view page" id="experience" data-view="experience" data-main aria-labelledby="work-h">
+    <div class="page__head rev"><p class="kicker">[02] · where I've worked</p><h2 id="work-h" class="glow">Experience</h2></div>
+    <ol class="rows">
+      <li class="rev"><a class="row" href="#experience/readlens">
+        <span class="row__co">ReadLens</span>
+        <span class="row__role">Software Engineer · AI Systems</span>
+        <span class="row__when">Oct 2025 – May 2026</span>
+        <span class="row__line">Backend and retrieval for an AI reading platform: ingestion that turns PDFs and web pages into searchable chunks, 10+ event-driven APIs, and chat answers grounded in cited passages. <b>Open →</b></span>
+      </a></li>
+      <li class="rev"><a class="row" href="#experience/fundgazer">
+        <span class="row__co">Fundgazer</span>
+        <span class="row__role">Software Engineer</span>
+        <span class="row__when">Jun 2024 – Aug 2025</span>
+        <span class="row__line">The data backbone of a wealth-tech analytics platform: ETL across financial systems, Airflow orchestration with data-quality checks, and faster APIs through query tuning and caching. <b>Open →</b></span>
+      </a></li>
+      <li class="rev"><a class="row" href="#experience/samsung">
+        <span class="row__co">Samsung</span>
+        <span class="row__role">Data Engineer Intern</span>
+        <span class="row__when">Oct 2023 – May 2024</span>
+        <span class="row__line">Data pipelines for LLM evaluation: ingesting, cleaning and validating model outputs so research teams could benchmark with numbers they trust. <b>Open →</b></span>
+      </a></li>
+    </ol>
+  </section>
+
+  <!-- 03 PROJECTS -->
+  <section class="view page" id="projects" data-view="projects" data-main aria-labelledby="pr-h">
+    <div class="page__head rev"><p class="kicker">[03] · selected work</p><h2 id="pr-h" class="glow">Projects</h2></div>
+    <ol class="plist">
+      <li class="rev"><a class="pitem" href="#projects/architrex">
+        <span class="pitem__n">01</span><span class="pitem__name">Architrex</span>
+        <span class="pitem__line">A system-design canvas where the diagram is structured data, so an AI assistant can read your architecture and flag weak spots as you build.</span>
+        <span class="pitem__tags">FastAPI · WebSockets · Redis · React</span></a></li>
+      <li class="rev"><a class="pitem" href="#projects/stockpilot">
+        <span class="pitem__n">02</span><span class="pitem__name">StockPilot</span>
+        <span class="pitem__line">Retail demand forecasting: clean CSV ingestion into DuckDB, a 28-day forecast per product, and restock orders that account for lead times and safety stock.</span>
+        <span class="pitem__tags">FastAPI · DuckDB · scikit-learn · React</span></a></li>
+      <li class="rev"><a class="pitem" href="#projects/storytelling">
+        <span class="pitem__n">03</span><span class="pitem__name">Storytelling with Art</span>
+        <span class="pitem__line">One line of story in, a storybook out: an LLM writes the scenes and a LoRA-tuned Stable Diffusion model paints each one in ink wash.</span>
+        <span class="pitem__tags">Stable Diffusion · LoRA · Qwen · FastAPI</span></a></li>
+      <li class="rev"><a class="pitem" href="#projects/recommender">
+        <span class="pitem__n">04</span><span class="pitem__name">Job Recommender</span>
+        <span class="pitem__line">Upload a resume, get ranked job matches. TF-IDF and BM25 retrieval compared side by side and scored with standard IR metrics.</span>
+        <span class="pitem__tags">Information retrieval · FastAPI · React</span></a></li>
+      <li class="rev"><a class="pitem" href="#projects/warehouse">
+        <span class="pitem__n">05</span><span class="pitem__name">Cloud Warehouse</span>
+        <span class="pitem__line">End to end on AWS: raw e-commerce CSVs in S3, cleaned with PySpark on Glue into a star schema, queried in Athena, charted in QuickSight.</span>
+        <span class="pitem__tags">S3 · Glue · PySpark · Athena · QuickSight</span></a></li>
+    </ol>
+  </section>
+
+  <!-- 04 ABOUT -->
+  <section class="view page about" id="about" data-view="about" data-main aria-labelledby="ab-h">
+    <div class="about__top">
+      <div class="about__intro">
+        <div class="page__head rev"><p class="kicker">[04] · about · the work side and the off-the-clock side</p><h2 id="ab-h" class="glow">About</h2></div>
+        <p class="about__big rev">I like the unglamorous half of AI: clean data, solid pipelines, and software that holds up in production.</p>
+        <p class="about__cv rev"><a class="cta" href="files/Santhosh_Adavala_Resume.pdf" target="_blank" rel="noopener" data-cv>Download CV <span aria-hidden="true">↓</span></a></p>
+      </div>
+      <figure class="polaroid about__me rev"><span class="polaroid__img"><img id="me" src="img/me.jpg" alt="Portrait of Santhosh Adavala" width="800" height="1000"></span><figcaption>Hi, it's me.</figcaption></figure>
+      <div class="life__notes">
+        <article class="life__note rev"><h3>Origin story</h3><p>Year one of my bachelor's, I watched my brother code over his shoulder and realised software is a superpower you type. Then the K-drama <em>Start-Up</em> came along and finished the job.</p></article>
+        <article class="life__note rev"><h3>Plot twist</h3><p>Honest confession: I was bad at coding at first. I stuck with it, got fast at learning, and these days the work usually lands before the deadline does.</p></article>
+        <article class="life__note rev"><h3>Off duty</h3><p>On a football pitch (yes, soccer), deep in an FPS lobby or a long story-mode campaign, or behind the wheel just for the drive.</p></article>
+        <article class="life__note rev"><h3>On repeat</h3><p>Travis Scott's <em>UTOPIA</em> plays more than I'd admit. <em>Interstellar</em> is my comfort rewatch. Yes, I keep count. No, I won't tell you.</p></article>
+        <article class="life__note rev"><h3>Home base</h3><p>Banglore raised me. Ask me where to eat and I'll send you to Rameshwaram Cafe for dosa and idli. If you know, you know.</p></article>
+        <article class="life__note rev"><h3>Side quest</h3><p>A kit of frontend templates and design blocks so anyone can ship a good-looking UI fast. Also reading up on how AI platforms could work better.</p></article>
+      </div>
+      <dl class="facts rev">
+        <div><dt>Stack</dt><dd>Python · TypeScript · FastAPI · Node · Redis · MongoDB · Postgres · AWS · GCP · Terraform · Airflow · Kafka · PyTorch</dd></div>
+        <div><dt>Education</dt><dd>MS Data Science, University of Arizona<br>BTech CSE, Cambridge Institute of Technology</dd></div>
+        <div><dt>From</dt><dd>Banglore, India</dd></div>
+        <div><dt>Setup</dt><dd>Two monitors, one playlist, zero distractions.</dd></div>
+      </dl>
+      <div class="life__photos rev">
+        <figure class="polaroid"><span class="polaroid__img"><img src="img/life-grad.webp" alt="Santhosh in cap and gown in front of the Wildcat statue on the University of Arizona campus" width="720" height="960" loading="lazy"></span><figcaption>Master's: done. Bear Down.</figcaption></figure>
+        <figure class="polaroid"><span class="polaroid__img"><img src="img/life-cave.webp" alt="Santhosh striking a pose in a sandstone sea cave" width="720" height="960" loading="lazy"></span><figcaption>Cave found. Pose delivered.</figcaption></figure>
+        <figure class="polaroid"><span class="polaroid__img"><img src="img/life-survivor.webp" alt="Santhosh and two friends under a pine tree at Survivor Weekend" width="720" height="960" loading="lazy"></span><figcaption>Survivor Weekend. All of us made it.</figcaption></figure>
+        <figure class="polaroid polaroid--wide"><span class="polaroid__img"><img src="img/life-crew.webp" alt="Santhosh with eight friends by a fountain on graduation day" width="1200" height="675" loading="lazy"></span><figcaption>Graduation day, with the people who got me through it.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 ARCADE -->
+  <section class="view page arcade" id="arcade" data-view="arcade" data-main aria-labelledby="ar-h">
+    <div class="page__head rev"><p class="kicker">[05] · arcade</p><h2 id="ar-h" class="glow">Arcade</h2></div>
+    <p class="arc__intro rev">Three games built from my projects. Win one to unlock a colour theme for the whole site.</p>
+    <div class="arc__grid">
+      <article class="arc__card rev" data-card="pipeline">
+        <p class="arc__n">01 · from Cloud Warehouse</p>
+        <h3>Pipeline Panic</h3>
+        <p class="arc__what">Click the ETL stages in order before the job times out.</p>
+        <p class="arc__unlock" data-lock>unlocks <b>warehouse</b> theme</p>
+        <button class="arc__play" type="button" data-play="pipeline">Play <span aria-hidden="true">→</span></button>
+      </article>
+      <article class="arc__card rev" data-card="ground">
+        <p class="arc__n">02 · from ReadLens</p>
+        <h3>Ground Truth</h3>
+        <p class="arc__what">Pick the grounded answer. One hallucination and you start over.</p>
+        <p class="arc__unlock" data-lock>unlocks <b>ink</b> theme</p>
+        <button class="arc__play" type="button" data-play="ground">Play <span aria-hidden="true">→</span></button>
+      </article>
+      <article class="arc__card rev" data-card="match">
+        <p class="arc__n">03 · from every project</p>
+        <h3>Stack Match</h3>
+        <p class="arc__what">Flip cards. Match each project to the tech it runs on.</p>
+        <p class="arc__unlock" data-lock>unlocks <b>blueprint</b> theme</p>
+        <button class="arc__play" type="button" data-play="match">Play <span aria-hidden="true">→</span></button>
+      </article>
+    </div>
+    <div class="arc__themes rev" role="group" aria-label="Site theme">
+      <span class="kicker">theme</span>
+      <button type="button" data-theme-pick="default" style="--sw:#c8ff3e">default</button>
+      <button type="button" data-theme-pick="warehouse" style="--sw:#ff9f1c">warehouse</button>
+      <button type="button" data-theme-pick="ink" style="--sw:#ff4b3a">ink</button>
+      <button type="button" data-theme-pick="blueprint" style="--sw:#6fb2ff">blueprint</button>
+    </div>
+    <div class="arc__stage" hidden>
+      <div class="arc__bar"><span data-stage-title></span><span data-stage-stat></span><button type="button" data-stage-x>esc ✕ quit</button></div>
+      <div class="arc__body" data-stage-body></div>
+    </div>
+  </section>
+
+  <!-- 06 CONTACT -->
+  <section class="view page contact" id="contact" data-view="contact" data-main aria-labelledby="ct-h">
+    <p class="kicker rev">[06] · get in touch</p>
+    <h2 id="ct-h" class="glow contact__big rev"><a href="mailto:santhu.dataworks@gmail.com">Say hello <span aria-hidden="true">↗</span></a></h2>
+    <p class="contact__next rev">Open to software, AI, backend and data science roles. If your team turns messy data into products people actually rely on, I'd love to help build them.</p>
+    <div class="contact__links rev">
+      <a class="cta cta--solid" href="mailto:santhu.dataworks@gmail.com">santhu.dataworks@gmail.com</a>
+      <a class="cta" href="files/Santhosh_Adavala_Resume.pdf" target="_blank" rel="noopener" data-cv>Download CV <span aria-hidden="true">↓</span></a>
+      <a class="cta" href="https://github.com/santhoshA06" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="cta" href="https://www.linkedin.com/in/santhosh-adavala" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+    </div>
+    <p class="contact__hint rev">psst. 10 easter eggs on this site. 3 of them are in the arcade, 1 of them is a dosa.</p>
+  </section>
+
+</main>
+
+<!-- TERMINAL -->
+<div class="term" id="term" role="dialog" aria-modal="true" aria-label="Terminal" hidden>
+  <div class="term__bar"><span>santhosh@adavala: ~</span><button type="button" class="term__x" aria-label="Close terminal">esc ✕</button></div>
+  <div class="term__body" id="term-body" aria-live="polite"></div>
+  <canvas class="term__game" width="480" height="300" hidden></canvas>
+  <form class="term__in" autocomplete="off"><label for="term-input">❯</label><input id="term-input" spellcheck="false" autocapitalize="off" aria-label="Terminal command"></form>
+</div>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
