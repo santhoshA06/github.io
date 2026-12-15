@@ -692,8 +692,9 @@ extract_funds ──┘                    │
       arcade: () => { print('→ arcade', 'dim'); setTimeout(() => { api.hide(); go('arcade'); }, 250); },
       theme: a => {
         const t = (a[0] || '').toLowerCase();
-        if (!t) return print(Object.keys(THEMES).map(k => `${themeOk(k) ? '<span class="ok">' + k + '</span>' : '<span class="dim">' + k + ' (locked · ' + THEMES[k] + ')</span>'}`).join('\n'));
-        if (!(t in THEMES)) return print(`theme: unknown theme ${esc(t)}`, 'err');
+        const cur = root.dataset.theme || 'default';
+        if (!t) return print(Object.keys(THEMES).map(k => `${themeOk(k) ? '<span class="ok">' + k + '</span>' + (k === cur ? ' <span class="dim">← current</span>' : '') : '<span class="dim">' + k + ' (locked · ' + THEMES[k] + ')</span>'}`).join('\n') + '\n<span class="dim">switch: type a theme name, e.g. warehouse (or theme warehouse)</span>');
+        if (!Object.prototype.hasOwnProperty.call(THEMES, t)) return print(`theme: unknown theme ${esc(t)}`, 'err');
         if (!setTheme(t)) return print(`locked. ${THEMES[t]} in the arcade.`, 'err');
         print(`theme → ${t}`, 'ok');
       },
@@ -728,10 +729,13 @@ extract_funds ──┘                    │
       hist.push(raw); hi = hist.length;
       print(`<span class="ok">❯</span> <span class="cmd">${esc(raw)}</span>`);
       const [cmd, ...args] = raw.split(/\s+/);
-      const fn = C[cmd.toLowerCase()];
+      const key = cmd.toLowerCase(), fn = Object.prototype.hasOwnProperty.call(C, key) ? C[key] : null;
       if (fn) return fn(args);
       // plain-English questions the egg hints invite, e.g. "what to eat in banglore?"
       const q = raw.toLowerCase().replace(/[^a-z\s]/g, ' ');
+      // a bare theme name, or "set theme to ink" / "switch to blueprint"
+      const tw = q.split(/\s+/).find(w => Object.prototype.hasOwnProperty.call(THEMES, w));
+      if (tw && (q.trim() === tw || /\b(theme|switch|change|set|use)\b/.test(q))) return C.theme([tw]);
       if (/\b(eat|food|hungry|breakfast|lunch|dinner|snack|dosa|idli)\b/.test(q) || /\b(banglore|bangalore|bengaluru)\b/.test(q)) return C.dosa();
       print(`command not found: ${esc(cmd)} · try help`, 'err');
     };
