@@ -5,23 +5,11 @@
   const rand = s => s[Math.floor(Math.random() * s.length)];
   const pad = (n, l = 2) => String(n).padStart(l, '0');
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  /* storage: browser storage when allowed, plus a private per-viewer cloud copy on claude.ai
-     (the claude.ai frame blocks localStorage, which is why progress used to reset on refresh) */
+  /* storage: progress (eggs, theme, snake best) is kept in the browser; falls back to memory if storage is blocked */
   const mem = {};
-  const cloud = {
-    doc: null, ready: false, q: Promise.resolve(), t: 0,
-    save() {
-      if (!this.ready || !this.doc) return;
-      clearTimeout(this.t);
-      this.t = setTimeout(() => {
-        const payload = { eggs: store.get('eggs') || '', theme: store.get('theme') || 'default', snake: +(store.get('snake-best') || 0) };
-        this.q = this.q.then(() => this.doc.set(payload)).catch(() => {});
-      }, 400);
-    }
-  };
   const store = {
     get(k) { try { const v = localStorage.getItem(k); if (v !== null) return v; } catch (e) {} return k in mem ? mem[k] : null; },
-    set(k, v) { mem[k] = String(v); try { localStorage.setItem(k, v); } catch (e) {} cloud.save(); }
+    set(k, v) { mem[k] = String(v); try { localStorage.setItem(k, v); } catch (e) {} }
   };
 
   /* ================= clock ================= */
@@ -608,37 +596,8 @@ extract_funds ──┘                    │
     setTimeout(fit, 400);
   }
 
-  /* ================= resume download =================
-     on claude.ai the viewer only lets a page hand over a file through the downloads capability;
-     where that is unavailable the link simply opens the PDF */
-  {
-    const URL_CV = 'files/Santhosh_Adavala_Resume.pdf', NAME = 'Santhosh_Adavala_Resume.pdf';
-    let dl = null, blob = null;
-    // on its own domain (not inside claude.ai's frame) the buttons are plain downloads
-    if (window.top === window) document.querySelectorAll('a[data-cv]').forEach(a => { a.setAttribute('download', NAME); a.removeAttribute('target'); });
-    document.addEventListener('click', e => { const a = e.target.closest('a[data-cv]'); if (a && window.top === window) { a.setAttribute('download', NAME); a.removeAttribute('target'); } }, true);
-    (async () => {
-      try {
-        let w = 0; while (!(window.claude && window.claude.use) && w++ < 30) await new Promise(r => setTimeout(r, 100));
-        if (!(window.claude && window.claude.use)) return;
-        dl = await window.claude.use('downloads');
-        if (dl) blob = await (await fetch(URL_CV)).blob();
-      } catch (e) { dl = null; }
-    })();
-    document.addEventListener('click', async e => {
-      const a = e.target.closest('a[data-cv]');
-      if (!a || !dl || !blob) return;            // no capability: let the link open the PDF
-      e.preventDefault();
-      try { await dl.save({ filename: NAME, data: blob }); toast('resume saved ↓'); }
-      catch (err) {
-        const c = err && err.code;
-        if (c === 'declined') return;
-        if (c === 'rate_limited') { toast('one moment, a save is already open'); return; }
-        toast('couldn\'t save here, opening the PDF instead');
-        setTimeout(() => { dl = null; a.click(); }, 400);
-      }
-    });
-  }
+  /* ================= resume download ================= */
+  document.querySelectorAll('a[data-cv]').forEach(a => { a.setAttribute('download', 'Santhosh_Adavala_Resume.pdf'); a.removeAttribute('target'); });
 
   /* ================= photo fallback ================= */
   const photo = document.getElementById('me');
@@ -742,7 +701,7 @@ extract_funds ──┘                    │
       matrix: () => { root.classList.toggle('dev'); print(root.classList.contains('dev') ? 'dev mode on. run matrix again to leave.' : 'dev mode off.', 'ok'); },
       eggs: () => print(Object.entries(EGGS).map(([k, [name, hint]]) => found.has(k) ? `<span class="ok">[x]</span> ${name}` : `<span class="dim">[ ] ??? · hint: ${hint}</span>`).join('\n') + `\n${found.size}/${TOTAL} found`),
       coffee: () => print('418 i\'m a teapot. but i run on chai.', 'dim'),
-      resume: () => print(`resume  <a href="files/Santhosh_Adavala_Resume.pdf" target="_blank" rel="noopener" data-cv>Santhosh_Adavala_Resume.pdf ↓</a>  <span class="dim">(click to download)</span>`),
+      resume: () => print(`resume  <a href="files/Santhosh_Adavala_Resume.pdf" download="Santhosh_Adavala_Resume.pdf" data-cv>Santhosh_Adavala_Resume.pdf ↓</a>  <span class="dim">(click to download)</span>`),
       cv: () => C.resume(),
       life: () => { print('→ about (scroll-free, the off-the-clock bits are in there)', 'dim'); setTimeout(() => { api.hide(); go('about'); }, 250); },
       music: () => print('now playing  Travis Scott · UTOPIA\n▶ ━━━━━━━━━━━━━●────  side B, on repeat\nvolume: yes', 'ok'),
@@ -917,7 +876,7 @@ extract_funds ──┘                    │
     const QS = [
       ['Where does the Cloud Warehouse keep its curated tables?', 'In S3, as Parquet partitioned by year and month', ['In Redshift, as raw CSV', 'In a local SQLite file', 'In a shared Google Sheet']],
       ['What does Architrex help you design?', 'System architecture, on an AI-assisted canvas', ['Ink-wash storybooks', 'Restock orders', 'Airflow DAGs']],
-      ['Which two ranking models does Job Recommender compare?', 'TF-IDF and BM25', ['PageRank and HITS', 'k-NN and SVM', 'GPT-4 and Claude']],
+      ['Which two ranking models does Job Recommender compare?', 'TF-IDF and BM25', ['PageRank and HITS', 'k-NN and SVM', 'Word2Vec and GloVe']],
       ['How does Storytelling with Art keep its ink-wash style?', 'Stable Diffusion 1.5 fine-tuned with LoRA', ['A photo filter after generation', 'Hand-painted templates', 'A GAN trained from scratch']],
       ['Where is Santhosh doing his MS in Data Science?', 'University of Arizona', ['Stanford University', 'Arizona State University', 'University of Texas']],
       ['What schedules the pipelines at Fundgazer?', 'Apache Airflow DAGs', ['A cron job on a laptop', 'Excel macros', 'Manual reruns every morning']],
@@ -1024,7 +983,6 @@ extract_funds ──┘                    │
    ╚══════╝╚═╝  ╚═╝
 `, S);
   console.log('%cmini game: a bug is hiding in my RAG pipeline. you get 3 probes.\n  play()      start bug hunt\n  probe(n)    check stage n (1-8)\n  hire()      the shortcut', D);
-  if (window.top !== window) console.log('%c\u26a0 viewing on claude.ai? this site runs in a frame. in the console toolbar, switch the context dropdown from \u201ctop\u201d to the one ending in \u201cclaudeusercontent.com\u201d, then type play()', 'font:12px JetBrains Mono,monospace;color:#ffb020');
   const STAGES = ['upload', 'parse', 'chunk', 'embed', 'index', 'retrieve', 'rerank', 'answer'];
   let bug = -1, probes = 0;
   window.play = () => {
@@ -1049,37 +1007,6 @@ extract_funds ──┘                    │
     if (String(k).toLowerCase() === 'grounded') { console.log('%c✓ source egg unlocked. you read comments. rare.', S); award('source'); }
     else console.log('%cwrong key. the source knows.', D);
   };
-
-  /* ================= cloud sync (claude.ai) ================= */
-  (async () => {
-    try {
-      let w = 0;
-      while (!(window.claude && window.claude.use) && w < 30) { await new Promise(r => setTimeout(r, 100)); w++; }
-      if (!(window.claude && window.claude.use)) return;
-      const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
-      if (!db || !user) return;
-      const id = await user.id();
-      if (!id) return;
-      const doc = db.doc(`data/users/${id}/state`);
-      const snap = await Promise.race([doc.get(), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 10000))]);
-      const d = snap && snap.exists ? snap.data() : {};
-      const before = [...found].sort().join(',');
-      String(d.eggs || '').split(',').filter(k => EGGS[k]).forEach(k => found.add(k));
-      mem.eggs = [...found].join(',');
-      try { localStorage.setItem('eggs', mem.eggs); } catch (e) {}
-      paintEggs(); arcade.paint();
-      const best = Math.max(+(d.snake || 0), +(store.get('snake-best') || 0));
-      mem['snake-best'] = String(best);
-      cloud.doc = doc;
-      if (d.theme && d.theme in THEMES && themeOk(d.theme)) setTheme(d.theme);
-      cloud.ready = true;
-      const remoteEggs = String(d.eggs || '').split(',').filter(k => EGGS[k]).sort().join(',');
-      if (remoteEggs !== [...found].sort().join(',') || (store.get('theme') || 'default') !== (d.theme || 'default') || best !== +(d.snake || 0)) {
-        if (found.size || store.get('theme') || best) cloud.save();
-      }
-      void before;
-    } catch (e) { /* no cloud: keep browser storage only */ }
-  })();
 
   /* ================= start ================= */
   { const h = decodeURIComponent(location.hash.slice(1)); activate(names.includes(alias(h)) ? alias(h) : 'home'); }
